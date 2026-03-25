@@ -1,0 +1,16 @@
+<%
+  const body = `
+    <article class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="h3 mb-3">${note.title}</h1>
+        <p class="text-body-secondary">Slug: ${note.slug}</p>
+        <div class="card">
+          <div class="card-body">
+            <p class="mb-0">${note.content}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+%>
+<%- include("../layouts/main", { title, body }) %>

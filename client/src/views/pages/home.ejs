@@ -1,0 +1,23 @@
+<%
+  const body = `
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h3 mb-0">Notes</h1>
+      <a href="/notes/new" class="btn btn-primary">Create note</a>
+    </div>
+
+    <div class="row g-3">
+      ${notes.map((note) => `
+        <a href="/notes/${note.slug}">
+            <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                <h2 class="h5 card-title">${note.title}</h2>
+                </div>
+            </div>
+        </div>
+    </a>
+    `).join("")}
+    </div>
+  `;
+%>
+<%- include("../layouts/main", { title, body }) %>

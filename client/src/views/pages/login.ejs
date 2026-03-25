@@ -1,0 +1,17 @@
+<%
+  const body = `
+    <article class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="h3 mb-3"></h1>
+        <form method="GET" action="http://${keycloak_url}/realms/${keycloak_realm}/protocol/openid-connect/auth">
+            <input type="hidden" name="response_type" value="code" />
+            <input type="hidden" name="client_id" value="${keycloak_client_id}" />
+            <input type="hidden" name="redirect_uri" value="${keycloak_redirect_uri}" />
+            <input type="hidden" name="scope" value="openid" />
+            <button type="submit" class="btn btn-primary">Login with SSO</button>
+        </form>
+      </div>
+    </article>
+  `;
+%>
+<%- include("../layouts/main", { title, body }) %>
